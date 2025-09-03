@@ -1,0 +1,38 @@
+---
+- name: Configure Nginx
+  hosts: webservers
+  become: yes
+  vars:
+    nginx_conf_src: "./files/nginx.conf"
+    nginx_conf_dest: "/etc/nginx/nginx.conf"
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Ensure Nginx is installed
+      apt:
+        name: nginx
+        state: present
+
+    - name: Deploy nginx.conf
+      copy:
+        src: "{{ nginx_conf_src }}"
+        dest: "{{ nginx_conf_dest }}"
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart Nginx
+
+    - name: Ensure Nginx is enabled and running
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+  handlers:
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted

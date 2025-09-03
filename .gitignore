@@ -1,0 +1,8 @@
+.env
+*.log
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+backup_*.tar.gz
+automation-assignment.zip
